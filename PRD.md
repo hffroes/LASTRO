@@ -4,7 +4,8 @@
 **Data:** Setembro 2026  
 **Status:** Inicial  
 **Revisão 1.1:** Seções 2–4, 6 e 8 revisadas com base nas planilhas de Escopo MVP, IDs, Tabela CUB (Sinduscon-MG Ago/2026) e Base de Tipologias fornecidas pelo produto.  
-**Revisão 1.2:** MVP sem autenticação e sem persistência para o usuário (acesso por link pós-compra, uma análise por acesso); referência FipeZap retirada do produto; dark mode incluído no escopo.
+**Revisão 1.2:** MVP sem autenticação e sem persistência para o usuário (acesso por link pós-compra, uma análise por acesso); referência FipeZap retirada do produto; dark mode incluído no escopo.  
+**Ajuste (dez/2026):** tabela do aditivo de fundação (3.2 A) substituída pela planilha `base_aditivos_cub`, com novo exemplo de referência (D-R27).
 
 ---
 
@@ -304,16 +305,19 @@ O CUB da NBR 12.721 **não** contempla fundações, elevadores, equipamentos e i
 
 São **quatro aditivos independentes**, cada um com sua própria tabela.
 
-**A. Aditivo Fundação — varia pela faixa de pavimentos (independente do padrão):**
+**A. Aditivo Fundação — varia pela faixa de pavimentos (independente do padrão e da tipologia):**
 
 | Faixa de Pavimentos | Aditivo |
 |---------------------|---------|
-| 1 | 4% |
-| 2+ | 5% |
-| até 4 | 7% |
-| até 8 | 10% |
-| entre 8 e 16 | 15% |
-| 16+ | 20% |
+| Edificação térrea (1 pavimento) | 4% |
+| 2 a 4 | 5% |
+| 5 a 7 | 8% |
+| 8 a 10 | 10% |
+| 11 a 15 | 12% |
+| 16 a 18 | 15% |
+| 19 ou mais (18+) | 20% |
+
+*Fonte: planilha `base_aditivos_cub` (dez/2026), que substitui a tabela anterior. A planilha lista o 18 em "16 a 18" e em "18+": 18 pavimentos ficam na faixa de 15%, e "18+" vale de 19 em diante (`plan.md`, D-R27). A mesma tabela vale para todas as tipologias.*
 
 **B. Aditivo Padrão — varia só pelo padrão de acabamento (igual para todas as tipologias):**
 
@@ -350,7 +354,7 @@ Custo de Obra     = CUB Ajustado × Área Total Construída
 ```
 
 *Exemplo de referência (prédio, padrão Normal, 4 pavimentos, topografia Regular, formato Regular):*
-`Soma dos Aditivos = 7% + 15% + 1,5% + 0% = 23,5%` → `CUB Ajustado = 2.554,58 × 1,235 = R$ 3.154,91/m²`
+`Soma dos Aditivos = 5% + 15% + 1,5% + 0% = 21,5%` → `CUB Ajustado = 2.554,58 × 1,215 = R$ 3.103,81/m²`
 
 *Todos os percentuais acima são parâmetros centralizados e versionados, nunca números mágicos no código. É necessário um documento técnico que explique a origem e a composição de cada aditivo (pendência registrada na fonte).*
 

@@ -290,7 +290,7 @@ describe('Produto', () => {
         salvarRascunho({ ...TERRENO_VALIDO, topografia, formatoLote });
       }
 
-      it('caso de referência do PRD: prédio Normal, 4 pav., topografia Regular → R$ 3.154,91/m²', () => {
+      it('caso de referência do PRD: prédio Normal, 4 pav., topografia Regular → R$ 3.103,81/m²', () => {
         rascunhoComTopografia('regular');
         renderProduto();
 
@@ -301,8 +301,8 @@ describe('Produto', () => {
 
         expect(screen.getByTestId('cub-projeto').textContent).toBe('R-8');
         expect(screen.getByTestId('cub-base').textContent).toBe('R$ 2.554,58/m²');
-        expect(screen.getByTestId('cub-soma').textContent).toBe('23,50%');
-        expect(screen.getByTestId('cub-ajustado').textContent).toBe('R$ 3.154,91/m²');
+        expect(screen.getByTestId('cub-soma').textContent).toBe('21,50%');
+        expect(screen.getByTestId('cub-ajustado').textContent).toBe('R$ 3.103,81/m²');
       });
 
       it('discrimina os quatro aditivos um a um, com a faixa e a opção de cada', () => {
@@ -317,11 +317,11 @@ describe('Produto', () => {
         const tabela = screen.getByRole('table', { name: TEXTOS_CUB.aditivos });
         const linhas = within(tabela).getAllByRole('row').map((linha) => linha.textContent);
         expect(linhas).toEqual([
-          'Fundaçãoaté 4 pavimentos7,00%',
+          'Fundaçãode 2 a 4 pavimentos5,00%',
           'Padrão de acabamentoNormal15,00%',
           'TopografiaRegular1,50%',
           'Formato do loteRegular0,00%',
-          'Soma dos aditivos23,50%',
+          'Soma dos aditivos21,50%',
         ]);
       });
 
@@ -351,7 +351,7 @@ describe('Produto', () => {
         digitar(campos.pavimentos, '10');
         expect(screen.getByTestId('cub-projeto').textContent).toBe('R-16');
         expect(screen.getByTestId('cub-base').textContent).toBe('R$ 3.223,52/m²');
-        expect(screen.getByTestId('cub-soma').textContent).toBe('36,50%'); // 15% + 20% + 1,5% + 0%
+        expect(screen.getByTestId('cub-soma').textContent).toBe('31,50%'); // 10% + 20% + 1,5% + 0%
       });
 
       it('antes de classificar, diz o que falta e não mostra número', () => {
@@ -375,8 +375,8 @@ describe('Produto', () => {
         expect(screen.queryByTestId('cub-base')).toBeNull();
         expect(screen.queryByTestId('cub-ajustado')).toBeNull();
         // Os aditivos continuam discriminados: não dependem do valor que falta.
-        // Fundação 9–16 (15%) + Baixo (10%) + topografia Plana (0%) + formato Regular (0%).
-        expect(screen.getByTestId('cub-soma').textContent).toBe('25,00%');
+        // Fundação 8–10 (10%) + Baixo (10%) + topografia Plana (0%) + formato Regular (0%).
+        expect(screen.getByTestId('cub-soma').textContent).toBe('20,00%');
       });
 
       it('D-B5: andares livres com 9+ pavimentos (CAL-16) vira aviso de projeto sem tabela', () => {

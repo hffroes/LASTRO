@@ -42,13 +42,21 @@ export function classificarProjetoCub(tipologia: Tipologia, pavimentos: number):
   return (faixa as { projeto: ProjetoCub }).projeto;
 }
 
-// PRD 3.2 A. Casa e galpão usam as linhas "1" e "2+"; os edifícios, as faixas por teto de pavimentos.
-export function classificarFaixaFundacao(tipologia: Tipologia, pavimentos: number): FaixaFundacao {
-  if (tipologia === 'casa' || tipologia === 'galpao') return pavimentos === 1 ? 'umPavimento' : 'doisOuMais';
-  if (pavimentos <= 4) return 'ate4';
-  if (pavimentos <= 8) return 'de5a8';
-  if (pavimentos <= 16) return 'de9a16';
-  return 'acima16';
+// PRD 3.2 A (D-R27): a faixa depende só do número de pavimentos, qualquer que seja a tipologia. Cada
+// faixa inclui o seu teto; a última, sem teto, vale para o que passar.
+const FAIXAS_FUNDACAO: readonly { ate: number | null; faixa: FaixaFundacao }[] = [
+  { ate: 1, faixa: 'terrea' },
+  { ate: 4, faixa: 'de2a4' },
+  { ate: 7, faixa: 'de5a7' },
+  { ate: 10, faixa: 'de8a10' },
+  { ate: 15, faixa: 'de11a15' },
+  { ate: 18, faixa: 'de16a18' },
+  { ate: null, faixa: 'acima18' },
+];
+
+export function classificarFaixaFundacao(pavimentos: number): FaixaFundacao {
+  const encontrada = FAIXAS_FUNDACAO.find((candidata) => candidata.ate === null || pavimentos <= candidata.ate);
+  return (encontrada as { faixa: FaixaFundacao }).faixa;
 }
 
 export interface EntradaCub {
@@ -103,13 +111,12 @@ function inteiroPositivo(valor: number | null): valor is number {
 }
 
 export function calcularAditivos(
-  tipologia: Tipologia,
   pavimentos: number,
   padrao: PadraoAcabamento,
   topografia: Topografia,
   formato: FormatoLote,
 ): AditivosCub | null {
-  const faixa = classificarFaixaFundacao(tipologia, pavimentos);
+  const faixa = classificarFaixaFundacao(pavimentos);
   const fundacao = ADITIVO_FUNDACAO.valor[faixa];
   const aditivoPadrao = ADITIVO_PADRAO.valor[padrao];
   const aditivoTopografia = ADITIVO_TOPOGRAFIA.valor[topografia];
@@ -126,7 +133,7 @@ export function calcularAditivos(
 }
 
 // CUB Ajustado = CUB Base × (1 + Soma dos Aditivos), arredondado ao centavo, meio para cima, em inteiros:
-// base × (10.000 + soma) ÷ 10.000. Uma multiplicação só: 2.554,58 × 1,235 = R$ 3.154,91.
+// base × (10.000 + soma) ÷ 10.000. Uma multiplicação só: 2.554,58 × 1,215 = R$ 3.103,81.
 export function calcularCubAjustadoCentavos(cubBaseCentavos: number, somaAditivosPontosBase: number): number {
   return dividirArredondando(
     cubBaseCentavos * (PONTOS_BASE_CEM_POR_CENTO + somaAditivosPontosBase),
@@ -142,7 +149,7 @@ export function calcularCub(
   if (!tipologia || !inteiroPositivo(pavimentos) || !padrao || !topografia || !formatoLote) {
     return { situacao: 'insuficiente' };
   }
-  const aditivos = calcularAditivos(tipologia, pavimentos, padrao, topografia, formatoLote);
+  const aditivos = calcularAditivos(pavimentos, padrao, topografia, formatoLote);
   if (aditivos === null) return { situacao: 'insuficiente' };
 
   const { valores, ...versao } = repositorio.obterVersaoVigente();

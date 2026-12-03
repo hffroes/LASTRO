@@ -12,7 +12,7 @@ import { MENSAGENS_PRODUTO } from '../utils/validacao/produto';
 import { Resultado } from './Resultado';
 
 // F17: o cenário "e se..." no resultado. O cenário de referência é o de premissas.test.ts: prédio Normal
-// 4 × 4, 1.000 m² a 60%, 16 unidades a R$ 900.000, pedido R$ 1,2 milhão → preço máximo R$ 2.076.216,00.
+// 4 × 4, 1.000 m² a 60%, 16 unidades a R$ 900.000, pedido R$ 1,2 milhão → preço máximo R$ 2.198.856,00.
 const texto = TEXTOS_RESULTADO.cenarios;
 
 function analiseValida(objetivo: Analise['objetivo'] = 'comprarTerreno'): Analise {
@@ -115,10 +115,10 @@ describe('painel de premissas (F17)', () => {
     expect(campo('lucroIncorporador').value).toBe('22,00');
     expect(campo('despesasGerais').value).toBe('11,00');
     expect(campo('taxaOcupacao').value).toBe('60,00');
-    expect(campo('cubAjustado').value).toBe('3.154,91');
+    expect(campo('cubAjustado').value).toBe('3.103,81');
     expect(painel.textContent).toContain('Informado na Etapa 2: R$ 900.000,00');
     expect(painel.textContent).toContain('Padrão da lastro para o acabamento Normal: 22,00%');
-    expect(painel.textContent).toContain('Calculado pela lastro (CUB base com os aditivos): R$ 3.154,91/m²');
+    expect(painel.textContent).toContain('Calculado pela lastro (CUB base com os aditivos): R$ 3.103,81/m²');
     for (const premissa of ['precoUnidade', 'lucroIncorporador', 'despesasGerais', 'taxaOcupacao', 'cubAjustado']) {
       expect(screen.getByTestId(`etiqueta-${premissa}`).textContent).toBe(texto.etiqueta.original);
     }
@@ -136,8 +136,8 @@ describe('painel de premissas (F17)', () => {
     expect(corpoDoPedido(buscar, 1).ajustes).toEqual({ precoUnidade: 99_000_000 });
     // A análise enviada é a informada: o ajuste vai à parte, nunca reescreve o insumo.
     expect(corpoDoPedido(buscar, 1).produto.precoUnidadeCentavos).toBe(90_000_000);
-    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 3.041.016,00');
-    expect(screen.getByTestId('impacto-valor').textContent).toBe('R$ 3.041.016,00');
+    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 3.163.656,00');
+    expect(screen.getByTestId('impacto-valor').textContent).toBe('R$ 3.163.656,00');
     expect(screen.getByTestId('impacto-diferenca').textContent).toBe('R$ 964.800,00 acima da análise sem ajustes');
     expect(screen.getByTestId('marca-cenario').textContent).toBe(texto.marcaCartao(1));
     expect(screen.getByTestId('etiqueta-precoUnidade').textContent).toBe(texto.etiqueta.ajustada);
@@ -170,7 +170,7 @@ describe('painel de premissas (F17)', () => {
     await esperarRecalculo(2);
 
     fireEvent.click(screen.getByRole('button', { name: texto.restaurarRotulo(texto.premissas.precoUnidade.rotulo) }));
-    await waitFor(() => expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.076.216,00'));
+    await waitFor(() => expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.198.856,00'));
     expect(campo('precoUnidade').value).toBe('900.000,00');
     expect(screen.getByTestId('etiqueta-precoUnidade').textContent).toBe(texto.etiqueta.original);
     expect(screen.queryByTestId('marca-cenario')).toBeNull();
@@ -187,9 +187,9 @@ describe('painel de premissas (F17)', () => {
     expect(screen.getByTestId('cenario-quantidade').textContent).toBe(texto.quantidade(2));
 
     fireEvent.click(screen.getByRole('button', { name: texto.restaurarTudo }));
-    await waitFor(() => expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.076.216,00'));
+    await waitFor(() => expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.198.856,00'));
     expect(campo('lucroIncorporador').value).toBe('22,00');
-    expect(campo('cubAjustado').value).toBe('3.154,91');
+    expect(campo('cubAjustado').value).toBe('3.103,81');
     expect(screen.getByTestId('cenario-quantidade').textContent).toBe(texto.nenhumAjuste);
   });
 
@@ -213,7 +213,7 @@ describe('painel de premissas (F17)', () => {
     expect(campo('lucroIncorporador').getAttribute('aria-invalid')).toBe('true');
     await new Promise((resolver) => setTimeout(resolver, ESPERA_RECALCULO_MS + 50));
     expect(buscar).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.076.216,00');
+    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.198.856,00');
   });
 
   it('valor implausível passa, com aviso: lucro de 30% fora da faixa de 20% a 25% (PRD 4.2)', async () => {
@@ -244,7 +244,7 @@ describe('painel de premissas (F17)', () => {
     await screen.findByTestId('painel-premissas');
     expect(corpoDoPedido(buscar, 2).ajustes).toBeUndefined();
     expect(campo('despesasGerais').value).toBe('11,00');
-    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.076.216,00');
+    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.198.856,00');
     // O rascunho da análise também não guarda nada do cenário.
     expect(window.sessionStorage.getItem(CHAVE_RASCUNHO)).not.toContain('ajustes');
   });
@@ -253,10 +253,10 @@ describe('painel de premissas (F17)', () => {
     await abrir('executarEmpreendimento');
     digitar('precoUnidade', '990.000,00');
     await esperarRecalculo(2);
-    // Lucro resultante: 15.840.000 − 7.571.784 − 1.742.400 − 1.200.000 = 5.325.816; sem ajuste, 4.044.216.
+    // Lucro resultante: 15.840.000 − 7.449.144 − 1.742.400 − 1.200.000 = 5.448.456; sem ajuste, 4.166.856.
     expect(within(screen.getByTestId('painel-premissas')).getByText(texto.impacto.incorporador)).toBeTruthy();
-    expect(screen.getByTestId('impacto-valor').textContent).toBe('R$ 5.325.816,00');
-    expect(screen.getByTestId('lucro-resultante').textContent).toBe('R$ 5.325.816,00');
+    expect(screen.getByTestId('impacto-valor').textContent).toBe('R$ 5.448.456,00');
+    expect(screen.getByTestId('lucro-resultante').textContent).toBe('R$ 5.448.456,00');
     expect(screen.getByTestId('marca-cenario')).toBeTruthy();
   });
 
@@ -275,7 +275,7 @@ describe('painel de premissas (F17)', () => {
     digitar('precoUnidade', '990.000,00');
     expect(await screen.findByText(texto.erroTitulo)).toBeTruthy();
     expect(screen.getByText(/Fora do ar\./)).toBeTruthy();
-    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.076.216,00');
+    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.198.856,00');
   });
 });
 
@@ -301,16 +301,16 @@ describe('painel de premissas no celular: gaveta (F17)', () => {
 
     const gaveta = await screen.findByRole('dialog', { name: texto.titulo });
     expect(gaveta.hasAttribute('open')).toBe(true);
-    expect(within(gaveta).getByTestId('impacto-valor').textContent).toBe('R$ 2.076.216,00');
+    expect(within(gaveta).getByTestId('impacto-valor').textContent).toBe('R$ 2.198.856,00');
     digitar('precoUnidade', '990.000,00');
     await esperarRecalculo(2);
-    expect(within(gaveta).getByTestId('impacto-valor').textContent).toBe('R$ 3.041.016,00');
+    expect(within(gaveta).getByTestId('impacto-valor').textContent).toBe('R$ 3.163.656,00');
 
     fireEvent.click(within(gaveta).getAllByRole('button', { name: texto.fechar })[0]!);
     await waitFor(() => expect(gaveta.hasAttribute('open')).toBe(false));
     expect(document.activeElement).toBe(screen.getByRole('button', { name: texto.abrir }));
     // Fechar a gaveta não desfaz o cenário.
-    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 3.041.016,00');
+    expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 3.163.656,00');
     expect(screen.getByRole('button', { name: texto.restaurarTudo })).toBeTruthy();
   });
 });

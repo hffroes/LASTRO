@@ -16,26 +16,28 @@ export const TAXA_OCUPACAO_PADRAO: Parametro<number> = {
 // O PRD pede um documento técnico sobre a origem de cada um (pendência da fonte): os valores seguem
 // como parâmetros centralizados até lá.
 
-// Faixas do aditivo de fundação. D-R21: "até N" inclui N — 1–4, 5–8, 9–16 e 17 ou mais —, porque a
-// tabela do PRD se sobrepõe em 8 e 16 e o caso de referência (4 pavimentos = "até 4" = 7%) fixa a primeira.
-// As duas primeiras linhas da tabela ("1" e "2+") são as da casa e do galpão, de projeto térreo ou de
-// poucos pavimentos; as demais, dos edifícios.
+// Faixas do aditivo de fundação (D-R27, planilha "base_aditivos_cub", que substitui a tabela anterior e a
+// D-R21). Uma tabela só, por número de pavimentos, para toda tipologia. A planilha repete o 18 em "16 a 18"
+// e em "18+": a faixa fechada fica com ele, como na D-R21, e "18+" vale de 19 em diante.
 export type FaixaFundacao = keyof TabelaAditivoFundacao;
 
-export type TabelaAditivoFundacao = Readonly<Record<'umPavimento' | 'doisOuMais' | 'ate4' | 'de5a8' | 'de9a16' | 'acima16', number>>;
+export type TabelaAditivoFundacao = Readonly<
+  Record<'terrea' | 'de2a4' | 'de5a7' | 'de8a10' | 'de11a15' | 'de16a18' | 'acima18', number>
+>;
 
 export const ADITIVO_FUNDACAO: Parametro<TabelaAditivoFundacao> = {
   valor: {
-    umPavimento: 400,
-    doisOuMais: 500,
-    ate4: 700,
-    de5a8: 1_000,
-    de9a16: 1_500,
-    acima16: 2_000,
+    terrea: 400,
+    de2a4: 500,
+    de5a7: 800,
+    de8a10: 1_000,
+    de11a15: 1_200,
+    de16a18: 1_500,
+    acima18: 2_000,
   },
   provisorio: false,
-  fonte: 'PRD 3.2 A — faixas interpretadas em D-R21',
-  versao: 'v1',
+  fonte: 'PRD 3.2 A — planilha base_aditivos_cub; 18 pavimentos na faixa 16–18 (D-R27)',
+  versao: 'v2',
 };
 
 export const ADITIVO_PADRAO: Parametro<Readonly<Record<PadraoAcabamento, number>>> = {
@@ -119,4 +121,4 @@ export const FAIXAS_NORMALIDADE: Parametro<Readonly<Record<'custoObra' | 'despes
 
 // Versão do conjunto de regras e parâmetros do motor, para o snapshot (PRD 10.5). Sobe a cada mudança de
 // fórmula ou de parâmetro; a F24 passa a gravá-la junto do registro.
-export const VERSAO_MOTOR = 'motor-v1';
+export const VERSAO_MOTOR = 'motor-v2';

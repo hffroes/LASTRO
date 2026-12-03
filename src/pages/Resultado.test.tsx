@@ -152,9 +152,9 @@ describe('Resultado (F13, versão crua)', () => {
       await screen.findByTestId('preco-maximo');
 
       expect(screen.getByTestId('preco-maximo').textContent).toBe(valorDe('resultado-terreno'));
-      expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.076.216,00');
+      expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.198.856,00');
       expect(screen.getByTestId('leitura-rotulo').textContent).toBe('Sobra');
-      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 876.216,00');
+      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 998.856,00');
       expect(screen.getByTestId('preco-pedido').textContent).toBe('R$ 1.200.000,00');
     });
 
@@ -209,9 +209,9 @@ describe('Resultado (F13, versão crua)', () => {
       renderResultado();
       await screen.findByTestId('preco-maximo');
 
-      expect(screen.getByTestId('preco-maximo').textContent).toBe('-R$ 2.747.784,00');
+      expect(screen.getByTestId('preco-maximo').textContent).toBe('-R$ 2.625.144,00');
       expect(screen.getByTestId('leitura-rotulo').textContent).toBe('Déficit');
-      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 3.947.784,00');
+      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 3.825.144,00');
       expect(screen.getByText(TEXTOS_RESULTADO.precoMaximo.semMargem)).toBeTruthy();
     });
 
@@ -251,12 +251,12 @@ describe('Resultado (F13, versão crua)', () => {
       await screen.findByTestId(AGUARDAR);
 
       expect(valorDe('vgv')).toBe('R$ 14.400.000,00');
-      expect(valorDe('custo-obra')).toBe('R$ 7.571.784,00');
+      expect(valorDe('custo-obra')).toBe('R$ 7.449.144,00');
       expect(valorDe('despesas-gerais')).toBe('R$ 1.584.000,00');
       expect(valorDe('lucro')).toBe('R$ 3.168.000,00');
-      expect(valorDe('resultado-terreno')).toBe('R$ 2.076.216,00');
+      expect(valorDe('resultado-terreno')).toBe('R$ 2.198.856,00');
       expect(valorDe('preco-pedido')).toBe('R$ 1.200.000,00');
-      expect(valorDe('sobra-deficit')).toBe('R$ 876.216,00');
+      expect(valorDe('sobra-deficit')).toBe('R$ 998.856,00');
     });
 
     it('cada linha traz o seu percentual do VGV, e a coluna fecha', async () => {
@@ -264,13 +264,13 @@ describe('Resultado (F13, versão crua)', () => {
       await screen.findByTestId(AGUARDAR);
 
       expect(pctDe('vgv')).toMatch(/^100,00%/);
-      expect(pctDe('custo-obra')).toMatch(/^52,58%/);
+      expect(pctDe('custo-obra')).toMatch(/^51,73%/);
       expect(pctDe('despesas-gerais')).toMatch(/^11,00%/);
       expect(pctDe('lucro')).toMatch(/^22,00%/);
-      expect(pctDe('resultado-terreno')).toMatch(/^14,42%/);
+      expect(pctDe('resultado-terreno')).toMatch(/^15,27%/);
       expect(pctDe('preco-pedido')).toMatch(/^8,33%/);
-      expect(pctDe('sobra-deficit')).toMatch(/^6,09%/);
-      // 100,00 − 52,58 − 11,00 − 22,00 = 14,42; 14,42 − 8,33 = 6,09
+      expect(pctDe('sobra-deficit')).toMatch(/^6,94%/);
+      // 100,00 − 51,73 − 11,00 − 22,00 = 14,42; 14,42 − 8,33 = 6,09
     });
 
     it('a tabela é acessível: legenda, cabeçalhos de coluna e de linha, e os números nas células certas', async () => {
@@ -354,15 +354,15 @@ describe('Resultado (F13, versão crua)', () => {
 
       expect(screen.getByTestId('detalhe-cub-projeto').textContent).toBe('R-8');
       expect(screen.getByTestId('detalhe-cub-base').textContent).toBe('R$ 2.554,58/m²');
-      expect(screen.getByTestId('detalhe-cub-fundacao').textContent).toBe('7,00%');
+      expect(screen.getByTestId('detalhe-cub-fundacao').textContent).toBe('5,00%');
       expect(screen.getByTestId('detalhe-cub-padrao').textContent).toBe('15,00%');
       expect(screen.getByTestId('detalhe-cub-topografia').textContent).toBe('1,50%');
       expect(screen.getByTestId('detalhe-cub-formato').textContent).toBe('0,00%');
-      expect(screen.getByTestId('detalhe-cub-soma').textContent).toBe('23,50%');
-      expect(screen.getByTestId('detalhe-cub-ajustado').textContent).toBe('R$ 3.154,91/m²');
+      expect(screen.getByTestId('detalhe-cub-soma').textContent).toBe('21,50%');
+      expect(screen.getByTestId('detalhe-cub-ajustado').textContent).toBe('R$ 3.103,81/m²');
       expect(screen.getByTestId('detalhe-cub-area').textContent).toBe('2.400,00 m²');
-      expect(screen.getByTestId('detalhe-cub-custo-obra').textContent).toBe('R$ 7.571.784,00');
-      expect(screen.getByText('até 4 pavimentos')).toBeTruthy();
+      expect(screen.getByTestId('detalhe-cub-custo-obra').textContent).toBe('R$ 7.449.144,00');
+      expect(screen.getByText('de 2 a 4 pavimentos')).toBeTruthy();
     });
 
     it('o snapshot continua visível: base de CUB, taxa, lucro e despesas provisórios, e a versão do cálculo', async () => {
@@ -372,7 +372,7 @@ describe('Resultado (F13, versão crua)', () => {
       const premissas = screen.getByText(TEXTOS_RESULTADO.premissas.titulo).closest('details') as HTMLElement;
       expect(within(premissas).getByText(/Sinduscon-MG, competência Ago\/2026 · versão cub-2026-08/)).toBeTruthy();
       expect(within(premissas).getAllByText(new RegExp(TEXTOS_RESULTADO.provisorio)).length).toBeGreaterThanOrEqual(3);
-      expect(within(premissas).getByText('motor-v1')).toBeTruthy();
+      expect(within(premissas).getByText('motor-v2')).toBeTruthy();
     });
 
     it('cenário inviável: preço máximo, resultado e sobra/déficit negativos, com o percentual também negativo', async () => {
@@ -382,10 +382,10 @@ describe('Resultado (F13, versão crua)', () => {
       renderResultado();
       await screen.findByTestId(AGUARDAR);
 
-      expect(valorDe('resultado-terreno')).toBe('-R$ 2.747.784,00');
-      expect(valorDe('sobra-deficit')).toBe('-R$ 3.947.784,00');
-      expect(pctDe('resultado-terreno')).toMatch(/^-38,16%/);
-      expect(pctDe('sobra-deficit')).toMatch(/^-54,83%/);
+      expect(valorDe('resultado-terreno')).toBe('-R$ 2.625.144,00');
+      expect(valorDe('sobra-deficit')).toBe('-R$ 3.825.144,00');
+      expect(pctDe('resultado-terreno')).toMatch(/^-36,46%/);
+      expect(pctDe('sobra-deficit')).toMatch(/^-53,13%/);
       expect(screen.getByTestId('composicao-resultado-terreno-valor').getAttribute('data-negativo')).toBe('true');
       expect(screen.getByTestId('composicao-resultado-terreno-pct').getAttribute('data-negativo')).toBe('true');
     });
@@ -422,12 +422,12 @@ describe('Resultado (F13, versão crua)', () => {
 
       expect(radio('Incorporador').checked).toBe(true);
       expect(screen.queryByTestId('preco-maximo')).toBeNull();
-      // 14.400.000 − 7.571.784 − 1.584.000 − 1.200.000
-      expect(screen.getByTestId('lucro-resultante').textContent).toBe('R$ 4.044.216,00');
-      expect(screen.getByTestId('margem-resultante').textContent).toBe('28,09%');
+      // 14.400.000 − 7.449.144 − 1.584.000 − 1.200.000
+      expect(screen.getByTestId('lucro-resultante').textContent).toBe('R$ 4.166.856,00');
+      expect(screen.getByTestId('margem-resultante').textContent).toBe('28,94%');
       expect(screen.getByTestId('preco-pedido').textContent).toBe('R$ 1.200.000,00');
       expect(screen.getByTestId('leitura-rotulo').textContent).toBe(margem.leitura.acima);
-      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 876.216,00');
+      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 998.856,00');
       expect(screen.getByText(margem.esperado('Normal', '22,00', 'R$ 3.168.000,00'))).toBeTruthy();
     });
 
@@ -466,9 +466,9 @@ describe('Resultado (F13, versão crua)', () => {
       const antes = comuns.map((id) => [valorDe(id), pctDe(id)]);
 
       fireEvent.click(radio('Incorporador'));
-      expect(screen.getByTestId('lucro-resultante').textContent).toBe('R$ 4.044.216,00');
+      expect(screen.getByTestId('lucro-resultante').textContent).toBe('R$ 4.166.856,00');
       fireEvent.click(radio('Terrenista'));
-      expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.076.216,00');
+      expect(screen.getByTestId('preco-maximo').textContent).toBe('R$ 2.198.856,00');
       fireEvent.click(radio('Incorporador'));
 
       expect(vi.mocked(fetch).mock.calls.length).toBe(chamadas);
@@ -506,11 +506,11 @@ describe('Resultado (F13, versão crua)', () => {
         '=igual a Diferença para o esperado',
       ]);
       expect(valorDe('lucro-resultante')).toBe(screen.getByTestId('lucro-resultante').textContent);
-      expect(pctDe('lucro-resultante')).toMatch(/^28,09%/); // 100,00 − 52,58 − 11,00 − 8,33
+      expect(pctDe('lucro-resultante')).toMatch(/^28,94%/); // 100,00 − 51,73 − 11,00 − 8,33
       expect(valorDe('lucro-esperado')).toBe('R$ 3.168.000,00');
       expect(pctDe('lucro-esperado')).toMatch(/^22,00%/);
-      expect(valorDe('diferenca-lucro')).toBe('R$ 876.216,00');
-      expect(pctDe('diferenca-lucro')).toMatch(/^6,09%/); // 28,09 − 22,00
+      expect(valorDe('diferenca-lucro')).toBe('R$ 998.856,00');
+      expect(pctDe('diferenca-lucro')).toMatch(/^6,94%/); // 28,94 − 22,00
       expect(screen.getByText(TEXTOS_RESULTADO.composicao.fechamentoIncorporador)).toBeTruthy();
       expect(screen.queryByTestId('composicao-resultado-terreno-valor')).toBeNull();
     });
@@ -531,15 +531,15 @@ describe('Resultado (F13, versão crua)', () => {
       });
       await screen.findByTestId('lucro-resultante');
 
-      // 7.200.000 − 7.571.784 − 792.000 − 1.200.000
-      expect(screen.getByTestId('lucro-resultante').textContent).toBe('-R$ 2.363.784,00');
+      // 7.200.000 − 7.449.144 − 792.000 − 1.200.000
+      expect(screen.getByTestId('lucro-resultante').textContent).toBe('-R$ 2.241.144,00');
       expect(screen.getByTestId('lucro-resultante').getAttribute('data-negativo')).toBe('true');
-      expect(screen.getByTestId('margem-resultante').textContent).toBe('-32,83%');
+      expect(screen.getByTestId('margem-resultante').textContent).toBe('-31,13%');
       expect(screen.getByTestId('leitura-rotulo').textContent).toBe(margem.leitura.abaixo);
-      // −2.363.784 − 1.584.000 esperados = −3.947.784, o mesmo déficit da Terrenista
-      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 3.947.784,00');
+      // −2.241.144 − 1.584.000 esperados = −3.825.144, o mesmo déficit da Terrenista
+      expect(screen.getByTestId('leitura-valor').textContent).toBe('R$ 3.825.144,00');
       expect(screen.getByText(margem.prejuizo)).toBeTruthy();
-      expect(pctDe('lucro-resultante')).toMatch(/^-32,83%/);
+      expect(pctDe('lucro-resultante')).toMatch(/^-31,13%/);
     });
 
     it('alternar não muda o objetivo escolhido: o resumo segue dizendo o que você quer decidir', async () => {
