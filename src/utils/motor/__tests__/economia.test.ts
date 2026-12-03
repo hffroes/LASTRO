@@ -19,7 +19,8 @@ import {
 } from '../parametros';
 
 // Cenário de referência, conferido à mão: prédio Normal de 4 pavimentos num terreno de 1.000 m² a 60%
-// (construída 2.400 m²), CUB ajustado de R$ 3.154,91/m² (caso do PRD 3.2), 16 unidades a R$ 900.000.
+// (construída 2.400 m²), CUB ajustado fixo de R$ 3.154,91/m² (insumo do teste; foi o caso do PRD 3.2
+// até a D-R27), 16 unidades a R$ 900.000.
 //   VGV      = 16 × 900.000,00                 = R$ 14.400.000,00
 //   Obra     = 3.154,91 × 2.400                = R$  7.571.784,00
 //   Despesas = 11% × 14.400.000                = R$  1.584.000,00

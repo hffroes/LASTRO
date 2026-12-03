@@ -21,8 +21,8 @@ import {
 } from '../premissas';
 
 // O cenário de referência de economia.test.ts, como análise: prédio Normal de 4 pavimentos, 1.000 m² a 60%
-// (2.400 m² construídos), CUB ajustado R$ 3.154,91/m², 16 unidades a R$ 900.000, pedido R$ 1,2 milhão.
-// Sem ajuste: VGV 14.400.000 · obra 7.571.784 · despesas 1.584.000 · lucro 3.168.000 · terreno 2.076.216.
+// (2.400 m² construídos), CUB ajustado R$ 3.103,81/m² (PRD 3.2, D-R27), 16 unidades a R$ 900.000, pedido
+// R$ 1,2 milhão. Sem ajuste: VGV 14.400.000 · obra 7.449.144 · despesas 1.584.000 · lucro 3.168.000 · terreno 2.198.856.
 function analise(): Analise {
   return {
     objetivo: 'comprarTerreno',
@@ -63,46 +63,46 @@ const ORIGINAIS: ValoresPremissas = {
   lucroIncorporador: 2_200,
   despesasGerais: 1_100,
   taxaOcupacao: 6_000,
-  cubAjustado: 315_491,
+  cubAjustado: 310_381,
 };
 
 describe('sobreposição de premissas — cada ajuste recalcula a conta, conferida à mão', () => {
   it('sem ajuste, a resposta é a da análise informada', () => {
     const r = calcular({});
-    expect(r.economia.resultadoTerrenoCentavos).toBe(207_621_600);
+    expect(r.economia.resultadoTerrenoCentavos).toBe(219_885_600);
     expect(r).toEqual(gerarAnalise(analise()));
     expect(r.premissas.ajustes.quantidade).toBe(0);
   });
 
-  it('preço de venda +10% (PRD 10.2): VGV 15.840.000, despesas 1.742.400, lucro 3.484.800, terreno 3.041.016', () => {
+  it('preço de venda +10% (PRD 10.2): VGV 15.840.000, despesas 1.742.400, lucro 3.484.800, terreno 3.163.656', () => {
     const r = calcular({ precoUnidade: 99_000_000 });
     expect(r.economia.vgvCentavos).toBe(1_584_000_000);
-    expect(r.economia.custoObraCentavos).toBe(757_178_400);
+    expect(r.economia.custoObraCentavos).toBe(744_914_400);
     expect(r.economia.despesasGeraisCentavos).toBe(174_240_000);
     expect(r.economia.lucroIncorporadorCentavos).toBe(348_480_000);
-    expect(r.economia.resultadoTerrenoCentavos).toBe(304_101_600);
+    expect(r.economia.resultadoTerrenoCentavos).toBe(316_365_600);
   });
 
-  it('lucro de 20%: lucro 2.880.000, terreno 2.364.216', () => {
+  it('lucro de 20%: lucro 2.880.000, terreno 2.486.856', () => {
     const r = calcular({ lucroIncorporador: 2_000 });
     expect(r.economia.lucroIncorporadorCentavos).toBe(288_000_000);
-    expect(r.economia.resultadoTerrenoCentavos).toBe(236_421_600);
+    expect(r.economia.resultadoTerrenoCentavos).toBe(248_685_600);
     expect(r.premissas.lucroIncorporador.pontosBase).toBe(2_000);
   });
 
-  it('despesas de 12%: despesas 1.728.000, terreno 1.932.216', () => {
+  it('despesas de 12%: despesas 1.728.000, terreno 2.054.856', () => {
     const r = calcular({ despesasGerais: 1_200 });
     expect(r.economia.despesasGeraisCentavos).toBe(172_800_000);
-    expect(r.economia.resultadoTerrenoCentavos).toBe(193_221_600);
+    expect(r.economia.resultadoTerrenoCentavos).toBe(205_485_600);
     expect(r.premissas.despesasGerais.pontosBase).toBe(1_200);
   });
 
-  it('taxa de ocupação de 50%: 2.000 m² construídos, obra 6.309.820, terreno 3.338.180 — o VGV não muda', () => {
+  it('taxa de ocupação de 50%: 2.000 m² construídos, obra 6.207.620, terreno 3.440.380 — o VGV não muda', () => {
     const r = calcular({ taxaOcupacao: 5_000 });
     expect(r.areas.areaConstruidaCentesimos).toBe(200_000);
     expect(r.economia.vgvCentavos).toBe(1_440_000_000);
-    expect(r.economia.custoObraCentavos).toBe(630_982_000);
-    expect(r.economia.resultadoTerrenoCentavos).toBe(333_818_000);
+    expect(r.economia.custoObraCentavos).toBe(620_762_000);
+    expect(r.economia.resultadoTerrenoCentavos).toBe(344_038_000);
     expect(r.premissas.taxaOcupacao.pontosBase).toBe(5_000);
   });
 
@@ -110,8 +110,8 @@ describe('sobreposição de premissas — cada ajuste recalcula a conta, conferi
     const r = calcular({ cubAjustado: 300_000 });
     expect(r.economia.custoObraCentavos).toBe(720_000_000);
     expect(r.economia.resultadoTerrenoCentavos).toBe(244_800_000);
-    expect(r.premissas.cub.cubAjustadoCentavos).toBe(315_491);
-    expect(r.premissas.ajustes.premissas.cubAjustado).toEqual({ original: 315_491, usado: 300_000, ajustada: true });
+    expect(r.premissas.cub.cubAjustadoCentavos).toBe(310_381);
+    expect(r.premissas.ajustes.premissas.cubAjustado).toEqual({ original: 310_381, usado: 300_000, ajustada: true });
   });
 
   it('ajustes se combinam na mesma conta: preço +10% e CUB R$ 3.000,00 dão terreno 3.412.800', () => {
@@ -136,7 +136,7 @@ describe('snapshot (PRD 10.5) — distingue premissa padrão de premissa ajustad
         lucroIncorporador: { original: 2_200, usado: 2_200, ajustada: false },
         despesasGerais: { original: 1_100, usado: 1_200, ajustada: true },
         taxaOcupacao: { original: 6_000, usado: 6_000, ajustada: false },
-        cubAjustado: { original: 315_491, usado: 315_491, ajustada: false },
+        cubAjustado: { original: 310_381, usado: 310_381, ajustada: false },
       },
     });
   });
@@ -164,7 +164,7 @@ describe('o padrão global nunca muda (PRD 2.10, CLAUDE.md)', () => {
     const antes = JSON.stringify([PARAMETROS_ECONOMIA_PADRAO, LUCRO_INCORPORADOR_POR_PADRAO, DESPESAS_GERAIS_TOTAL, TAXA_OCUPACAO_PADRAO]);
     calcular({ precoUnidade: 99_000_000, lucroIncorporador: 3_000, despesasGerais: 1_500, taxaOcupacao: 5_000, cubAjustado: 300_000 });
     expect(JSON.stringify([PARAMETROS_ECONOMIA_PADRAO, LUCRO_INCORPORADOR_POR_PADRAO, DESPESAS_GERAIS_TOTAL, TAXA_OCUPACAO_PADRAO])).toBe(antes);
-    expect(calcular({}).economia.resultadoTerrenoCentavos).toBe(207_621_600);
+    expect(calcular({}).economia.resultadoTerrenoCentavos).toBe(219_885_600);
   });
 
   it('o lucro ajustado substitui só o do padrão da análise, numa tabela nova', () => {
@@ -190,7 +190,7 @@ describe('funções da camada de ajustes', () => {
         taxaOcupacaoPontosBase: 6_000,
         padrao: 'alto',
         parametros: PARAMETROS_ECONOMIA_PADRAO,
-        cubAjustadoCentavos: 315_491,
+        cubAjustadoCentavos: 310_381,
       }),
     ).toEqual({ ...ORIGINAIS, lucroIncorporador: 2_500 });
   });

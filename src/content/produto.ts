@@ -126,14 +126,15 @@ export const TEXTOS_CUB = {
   pendenciaRodape: 'Isso não é um erro no que você preencheu. As áreas e o programa seguem válidos.',
 } as const;
 
-// Faixas do aditivo de fundação, no vocabulário da tabela do PRD 3.2 A (D-R21: "até N" inclui N).
+// Faixas do aditivo de fundação, no vocabulário da planilha do PRD 3.2 A (D-R27: 18 fica em "16 a 18").
 export const ROTULO_FAIXA_FUNDACAO = {
-  umPavimento: '1 pavimento',
-  doisOuMais: '2 ou mais pavimentos',
-  ate4: 'até 4 pavimentos',
-  de5a8: 'de 5 a 8 pavimentos',
-  de9a16: 'de 9 a 16 pavimentos',
-  acima16: 'mais de 16 pavimentos',
+  terrea: 'térrea (1 pavimento)',
+  de2a4: 'de 2 a 4 pavimentos',
+  de5a7: 'de 5 a 7 pavimentos',
+  de8a10: 'de 8 a 10 pavimentos',
+  de11a15: 'de 11 a 15 pavimentos',
+  de16a18: 'de 16 a 18 pavimentos',
+  acima18: 'mais de 18 pavimentos',
 } as const;
 
 // Campos travados pela tipologia explicam o motivo em vez de só desabilitar (aceite de UX da F10).

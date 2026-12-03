@@ -76,21 +76,21 @@ describe('POST /api/v1/analises — payload válido', () => {
     if (dados.situacao !== 'calculado') return;
     expect(dados.economia).toEqual({
       vgvCentavos: 1_440_000_000,
-      custoObraCentavos: 757_178_400,
+      custoObraCentavos: 744_914_400,
       despesasGeraisCentavos: 158_400_000,
       lucroIncorporadorCentavos: 316_800_000,
       precoPedidoCentavos: 120_000_000,
-      resultadoTerrenoCentavos: 207_621_600,
-      resultadoLiquidoCentavos: 87_621_600,
-      lucroResultanteCentavos: 404_421_600,
+      resultadoTerrenoCentavos: 219_885_600,
+      resultadoLiquidoCentavos: 99_885_600,
+      lucroResultanteCentavos: 416_685_600,
       percentuaisDoVgvPontosBase: {
-        custoObra: 5_258,
+        custoObra: 5_173,
         despesasGerais: 1_100,
         lucroIncorporador: 2_200,
-        resultadoTerreno: 1_442,
+        resultadoTerreno: 1_527,
         precoPedido: 833,
-        resultadoLiquido: 609,
-        lucroResultante: 2_809,
+        resultadoLiquido: 694,
+        lucroResultante: 2_894,
       },
       viavel: true,
     });
@@ -116,10 +116,10 @@ describe('POST /api/v1/analises — payload válido', () => {
     if (corpo.dados.situacao !== 'calculado') throw new Error('esperava calculado');
     const { premissas } = corpo.dados;
 
-    expect(premissas.versaoMotor).toBe('motor-v1');
+    expect(premissas.versaoMotor).toBe('motor-v2');
     expect(premissas.cub.versaoBase).toMatchObject({ id: 'cub-2026-08', competencia: { ano: 2026, mes: 8 } });
-    expect(premissas.cub.cubAjustadoCentavos).toBe(315_491);
-    expect(premissas.cub.aditivos.somaPontosBase).toBe(2_350);
+    expect(premissas.cub.cubAjustadoCentavos).toBe(310_381);
+    expect(premissas.cub.aditivos.somaPontosBase).toBe(2_150);
     expect(premissas.lucroIncorporador).toMatchObject({ padrao: 'normal', pontosBase: 2_200, provisorio: true, versao: 'v1' });
     // D-B2 e D-R26: aplica 11,0% (comissões + impostos + despesas financeiras) e registra que a fonte lista
     // Venda e Marketing (1,0%) fora do total, o que leva a soma dos itens a 12,0%.
@@ -316,7 +316,7 @@ describe('POST /api/v1/analises — premissas ajustadas (F17)', () => {
     expect(status).toBe(200);
     if (dados.situacao !== 'calculado') throw new Error(dados.situacao);
     // Preço +10%, conferido à mão em premissas.test.ts.
-    expect(dados.economia.resultadoTerrenoCentavos).toBe(304_101_600);
+    expect(dados.economia.resultadoTerrenoCentavos).toBe(316_365_600);
     expect(dados.premissas.ajustes.quantidade).toBe(1);
     expect(dados.premissas.ajustes.premissas.precoUnidade).toEqual({ original: 90_000_000, usado: 99_000_000, ajustada: true });
   });
@@ -333,7 +333,7 @@ describe('POST /api/v1/analises — premissas ajustadas (F17)', () => {
     await dadosDe(base, { ...payloadValido(), ajustes: { lucroIncorporador: 3_000, despesasGerais: 1_500, taxaOcupacao: 5_000 } });
     const { dados } = await dadosDe(base, payloadValido());
     if (dados.situacao !== 'calculado') throw new Error(dados.situacao);
-    expect(dados.economia.resultadoTerrenoCentavos).toBe(207_621_600);
+    expect(dados.economia.resultadoTerrenoCentavos).toBe(219_885_600);
     expect(dados.premissas.ajustes.quantidade).toBe(0);
     expect(dados.premissas.lucroIncorporador.pontosBase).toBe(2_200);
   });
